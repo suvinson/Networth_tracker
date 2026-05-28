@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Goals</title>
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+            
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        body.light {
+            background: #000;
+            color: #fff;
+        }
+        
+        .header-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            height: 45px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-bar button {
+            padding: 10px 18px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+            font-size: 15px;
+            
+        }
+
+        /* Default starting state (White background mode) -> Button is Black */
+        .toggle-btn {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            background: #111;       
+            color: #fff;            
+            border: 1px solid #111;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+            
+            outline: none;          
+            
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        body.light .nav-bar button {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        /* Active inverted state (Black background mode) -> Button switches to White */
+        body.light .toggle-btn {
+            background: #fff;       
+            color: #000;            
+            border: 1px solid #fff;
+        }
+
+        input {
+            width: 170px;
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #000;
+        }
+        
+        body.light input {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 240px;
+            min-height: 240px;
+            padding: 20px;
+            background: #111;
+            color: white;
+            transition: 0.3s;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light .card {
+            background: rgb(24, 23, 23);
+            color: #fff;
+        }
+
+        .card button {
+            padding: 6px 12px;
+            margin-top: 10px; 
+            cursor: pointer;
+            border-radius: 4px;
+            border: none;
+            background: #4a90e2;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        h2, p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-controls">
+        <button class="toggle-btn" onclick="changeMode()">🌙</button>
+        
+        <div class="nav-bar">
+            <button onclick="goBack()">⬅ Back</button>
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="goNetWorth()">💰 Net Worth</button>
+            <button onclick="goNext()">Next ➡</button>
+        </div>
+    </div>
+
+    <h1>Goals</h1>
+    <div class="container">
+        <div class="card">
+            <h2>Total Amount</h2>
+            <p id="Total">$x,xx,xxx</p>
+            <button onclick="Reset()" style="background-color: #d9534f; margin-top: 5px;">Reset All</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 id="goal1"></h2>
+            <p id="showExpense"></p>
+            <input type="text" id="Bank1" placeholder="Enter the goal" required>
+            <input type="number" id="expense" placeholder="Enter the amount">
+            <div class="btn-group">
+                <button onclick="SaveNumber(1)" id="save1">Save</button>
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 id="goal2"></h2>
+            <p id="showCredit"></p>
+            <input type="text" id="Bank2" placeholder="Enter the goal" required>
+            <input type="number" id="credit" placeholder="Enter the amount">
+            <div class="btn-group">
+                <button onclick="SaveNumber(2)" id="save2">Save</button>
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 id="goal3"></h2>
+            <p id="showLoan"></p>
+            <input type="text" id="Bank3" placeholder="Enter the goal" required>
+            <input type="number" id="loan" placeholder="Enter the amount">
+            <div class="btn-group">
+                <button onclick="SaveNumber(3)" id="save3">Save</button>
+                
+            </div> 
+        </div>
+    </div>
+
+  <script>
+
+function changeMode(){
+
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")){
+
+        localStorage.setItem("themeMode", "light");
+    }
+    else{
+
+        localStorage.setItem("themeMode", "dark");
+    }
+}
+
+async function SaveNumber(num){
+
+    let goal;
+    let amount;
+
+    if(num === 1){
+
+        goal =
+        document.getElementById("Bank1").value;
+
+        amount =
+        document.getElementById("expense").value;
+    }
+
+    if(num === 2){
+
+        goal =
+        document.getElementById("Bank2").value;
+
+        amount =
+        document.getElementById("credit").value;
+    }
+
+    if(num === 3){
+
+        goal =
+        document.getElementById("Bank3").value;
+
+        amount =
+        document.getElementById("loan").value;
+    }
+
+    if(goal === "" || amount === ""){
+
+        alert("Please fill all fields");
+
+        return;
+    }
+
+    if(amount < 0){
+
+        alert("Amount cannot be negative");
+
+        return;
+    }
+
+    const goalData = {
+
+        goalName: goal,
+
+        amount: Number(amount)
+    };
+
+    const response =
+    await fetch("http://localhost:8080/goals/save", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(goalData)
+    });
+
+    const data = await response.json();
+
+    if(num === 1){
+
+        document.getElementById("goal1").innerHTML =
+        data.goalName;
+
+        document.getElementById("showExpense").innerHTML =
+        "$" + Number(data.amount).toLocaleString();
+
+        document.getElementById("Bank1").style.display = "none";
+        document.getElementById("expense").style.display = "none";
+        document.getElementById("save1").style.display = "none";
+    }
+
+    if(num === 2){
+
+        document.getElementById("goal2").innerHTML =
+        data.goalName;
+
+        document.getElementById("showCredit").innerHTML =
+        "$" + Number(data.amount).toLocaleString();
+
+        document.getElementById("Bank2").style.display = "none";
+        document.getElementById("credit").style.display = "none";
+        document.getElementById("save2").style.display = "none";
+    }
+
+    if(num === 3){
+
+        document.getElementById("goal3").innerHTML =
+        data.goalName;
+
+        document.getElementById("showLoan").innerHTML =
+        "$" + Number(data.amount).toLocaleString();
+
+        document.getElementById("Bank3").style.display = "none";
+        document.getElementById("loan").style.display = "none";
+        document.getElementById("save3").style.display = "none";
+    }
+
+    calculateTotal();
+
+}
+
+async function Reset(){
+
+    await fetch(
+    "http://localhost:8080/goals/deleteAll",
+
+    {
+        method: "DELETE"
+    });
+
+    location.reload();
+}
+
+function resetNumber(num){
+
+    location.reload();
+}
+
+async function calculateTotal(){
+
+    const response =
+    await fetch("http://localhost:8080/goals/all");
+
+    const goals =
+    await response.json();
+
+    let total = 0;
+
+    for(let i = 0; i < goals.length; i++){
+
+        total += Number(goals[i].amount);
+    }
+
+    document.getElementById("Total").innerHTML =
+
+    "$" + total.toLocaleString();
+}
+
+window.onload = async function(){
+
+    let savedTheme =
+    localStorage.getItem("themeMode");
+
+    if(savedTheme === "light"){
+
+        document.body.classList.add("light");
+    }
+
+    const response =
+    await fetch("http://localhost:8080/goals/all");
+
+    const goals =
+    await response.json();
+
+    if(goals.length > 0){
+
+        document.getElementById("goal1").innerHTML =
+        goals[0].goalName;
+
+        document.getElementById("showExpense").innerHTML =
+        "$" + Number(goals[0].amount).toLocaleString();
+
+        document.getElementById("Bank1").style.display = "none";
+        document.getElementById("expense").style.display = "none";
+        document.getElementById("save1").style.display = "none";
+    }
+
+    if(goals.length > 1){
+
+        document.getElementById("goal2").innerHTML =
+        goals[1].goalName;
+
+        document.getElementById("showCredit").innerHTML =
+        "$" + Number(goals[1].amount).toLocaleString();
+
+        document.getElementById("Bank2").style.display = "none";
+        document.getElementById("credit").style.display = "none";
+        document.getElementById("save2").style.display = "none";
+    }
+
+    if(goals.length > 2){
+
+        document.getElementById("goal3").innerHTML =
+        goals[2].goalName;
+
+        document.getElementById("showLoan").innerHTML =
+        "$" + Number(goals[2].amount).toLocaleString();
+
+        document.getElementById("Bank3").style.display = "none";
+        document.getElementById("loan").style.display = "none";
+        document.getElementById("save3").style.display = "none";
+    }
+
+    calculateTotal();
+}
+
+function goBack() {
+
+    window.location.href = "Salary.html";
+}
+
+function goNext() {
+
+    window.location.href = "Networth.html";
+}
+
+function goHome() {
+
+    window.location.href = "home.html";
+}
+
+function goNetWorth() {
+
+    window.location.href = "Networth.html";
+}
+
+</script>
+</body>
+</html>

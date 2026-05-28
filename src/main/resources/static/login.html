@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+    <h1>User Registration</h1>
+
+    <input type="text" id="username" placeholder="Username">
+    <br><br>
+
+    <input type="email" id="email" placeholder="Email">
+    <br><br>
+
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+
+    <button onclick="registerUser()">Register</button>
+
+    <script>
+
+        async function registerUser() {
+
+            const userData = {
+
+                username: document.getElementById("username").value,
+
+                email: document.getElementById("email").value,
+
+                password: document.getElementById("password").value
+            };
+
+            const response = await fetch("http://localhost:8080/user/register", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(userData)
+            });
+
+            const data = await response.json();
+
+            console.log(data);
+
+            alert("User Registered Successfully");
+        }
+
+    </script>
+
+</body>
+</html>

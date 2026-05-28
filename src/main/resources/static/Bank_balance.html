@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Balance</title>
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            
+            margin: 0;
+            padding: 20px;
+        }
+        
+        body.light {
+            background: #000;
+            color: #fff;
+        }
+        
+        /* Layout wrapper for top row elements */
+        .header-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            height: 45px; 
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-bar button {
+            padding: 10px 18px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+            font-size: 15px;
+            transition: 0.1s;
+        }
+
+        /* Updated: Styles the toggle button into a perfect circle */
+        .toggle-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #111;
+            color: #fff;
+            border: 1px solid #fff;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+            
+            
+            /* Sizing constraints for circle symmetry */
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            
+            /* Inner item centering alignments */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        body.light .nav-bar button {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        body.light .toggle-btn {
+            background: #fff;
+            color: #000;
+            border: 1px solid #000;
+        }
+
+        input {
+            width: 160px;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        body.light input {
+            background: #fff;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 230px;
+            min-height: 220px;
+            padding: 20px;
+            background: #111;
+            color: white;
+            transition: 0.4s;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body.light .card {
+            background: rgb(24, 23, 23);
+            color: #fff;
+        }
+
+        .card button {
+            padding: 6px 12px;
+            margin-top: 15px; 
+            cursor: pointer;
+            border-radius: 4px;
+            border: none;
+            background: #4a90e2;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        h3, p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-controls">
+        <button class="toggle-btn" onclick="changeMode()">🌙</button>
+        
+        <div class="nav-bar">
+            <button onclick="goBack()">⬅ Back</button>
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="goNetWorth()">💰 Net Worth</button>
+            <button onclick="goNext()">Next ➡</button>
+        </div>
+    </div>
+
+    <h1>Bank Balance</h1>
+    <div class="container">
+        <div class="card">
+            <h2>Total Balance</h2>
+            <p id="Total">$x,xx,xxx</p>
+            <button onclick="resetData()" id="Reset" style="background-color: #d9534f;">Reset</button>
+        </div>
+    </div>
+
+    <h1>Number Of Bank Accounts</h1>
+    <div class="container">
+        <div class="card">
+            <input type="text" id="Bank1" placeholder="Enter the bank name" required>
+            <input type="number" id="Balance1" placeholder="Balance amount" required>
+            <button onclick="save1()" id="Button1">Save</button>
+            <h3 id="Showbank1"></h3>
+            <p id="Showbalance1"></p>
+        </div>
+
+        <div class="card">
+            <input type="text" id="Bank2" placeholder="Enter the bank name" required>
+            <input type="number" id="Balance2" placeholder="Balance amount" required>
+            <button onclick="save2()" id="Button2">Save</button>
+            <h3 id="Showbank2"></h3>
+            <p id="Showbalance2"></p>
+        </div>
+    
+        <div class="card">
+            <input type="text" id="Bank3" placeholder="Enter the bank name" required>
+            <input type="number" id="Balance3" placeholder="Balance amount" required>
+            <button onclick="save3()" id="Button3">Save</button>
+            <h3 id="Showbank3"></h3>
+            <p id="Showbalance3"></p>
+        </div>
+    </div>
+
+    <script>
+		
+
+		async function save1() {
+
+		    let bank = document.getElementById("Bank1").value;
+		    let balance = document.getElementById("Balance1").value;
+
+		    if(balance < 0 || balance === "")
+		    {
+		        alert("Please enter valid balance");
+		        return;
+		    }
+
+		    const bankData = {
+		        bankName: bank,
+		        balance: balance
+		    };
+
+		    const response = await fetch("http://localhost:8080/bank/save", {
+
+		        method: "POST",
+
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+
+		        body: JSON.stringify(bankData)
+		    });
+
+		    const data = await response.json();
+
+		    console.log(data);
+
+		    document.getElementById("Showbank1").innerHTML = data.bankName;
+
+			document.getElementById("Showbalance1").innerHTML ="$" + Number(data.balance).toLocaleString();
+
+		    document.getElementById("Bank1").style.display = "none";
+
+		    document.getElementById("Balance1").style.display = "none";
+
+		    document.getElementById("Button1").style.display = "none";
+			calculateTotal();
+
+		    
+
+		}
+
+		
+
+		async function save2() {
+
+		    let bank2 = document.getElementById("Bank2").value;
+		    let balance2 = document.getElementById("Balance2").value;
+
+		    if(balance2 < 0 || balance2 === "")
+		    {
+		        alert("Please enter valid balance");
+		        return;
+		    }
+
+		    const bankData = {
+		        bankName: bank2,
+		        balance: balance2
+		    };
+
+		    const response = await fetch("http://localhost:8080/bank/save", {
+
+		        method: "POST",
+
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+
+		        body: JSON.stringify(bankData)
+		    });
+
+		    const data = await response.json();
+
+		    console.log(data);
+
+		    document.getElementById("Showbank2").innerHTML =
+		    data.bankName;
+
+		    document.getElementById("Showbalance2").innerHTML =
+		    "$" + Number(data.balance).toLocaleString();
+
+		    document.getElementById("Bank2").style.display = "none";
+
+		    document.getElementById("Balance2").style.display = "none";
+
+		    document.getElementById("Button2").style.display = "none";
+
+		    calculateTotal();
+
+		    
+		}
+
+		async function save3() {
+
+		    let bank3 = document.getElementById("Bank3").value;
+		    let balance3 = document.getElementById("Balance3").value;
+
+		    if(balance3 < 0 || balance3 === "")
+		    {
+		        alert("Please enter valid balance");
+		        return;
+		    }
+
+		    const bankData = {
+		        bankName: bank3,
+		        balance: balance3
+		    };
+
+		    const response = await fetch("http://localhost:8080/bank/save", {
+
+		        method: "POST",
+
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+
+		        body: JSON.stringify(bankData)
+		    });
+
+		    const data = await response.json();
+
+		    console.log(data);
+
+		    document.getElementById("Showbank3").innerHTML =
+		    data.bankName;
+
+		    document.getElementById("Showbalance3").innerHTML =
+		    "$" + Number(data.balance).toLocaleString();
+
+		    document.getElementById("Bank3").style.display = "none";
+
+		    document.getElementById("Balance3").style.display = "none";
+
+		    document.getElementById("Button3").style.display = "none";
+
+		    calculateTotal();
+
+		    
+		}
+
+		function calculateTotal() {
+
+		    let b1 =
+		    Number(
+		        document.getElementById("Showbalance1")
+		        .innerHTML.replace("$","").replace(/,/g,"")
+		    ) || 0;
+
+		    let b2 =
+		    Number(
+		        document.getElementById("Showbalance2")
+		        .innerHTML.replace("$","").replace(/,/g,"")
+		    ) || 0;
+
+		    let b3 =
+		    Number(
+		        document.getElementById("Showbalance3")
+		        .innerHTML.replace("$","").replace(/,/g,"")
+		    ) || 0;
+
+		    let total = b1 + b2 + b3;
+
+		    document.getElementById("Total").innerHTML =
+		    "$" + total.toLocaleString();
+		}
+
+        function save() {
+            calculateTotal();
+            document.getElementById("Button").style.display = "none";
+        }
+
+		async function resetData() {
+
+		    await fetch("http://localhost:8080/bank/deleteAll", {
+
+		        method: "DELETE"
+		    });
+
+		    location.reload();
+		}
+
+        function changeMode() {
+
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")){
+        localStorage.setItem("themeMode", "light");
+    }
+    else{
+        localStorage.setItem("themeMode", "dark");
+    }
+}
+
+window.onload = async function() {
+
+    let savedTheme = localStorage.getItem("themeMode");
+
+    if(savedTheme === "light")
+    {
+        document.body.classList.add("light");
+    }
+
+    const response =
+    await fetch("http://localhost:8080/bank/all");
+
+    const banks = await response.json();
+
+    if(banks.length > 0)
+    {
+        document.getElementById("Showbank1").innerHTML =
+        banks[0].bankName;
+
+        document.getElementById("Showbalance1").innerHTML =
+        "$" + Number(banks[0].balance).toLocaleString();
+
+        document.getElementById("Bank1").style.display = "none";
+        document.getElementById("Balance1").style.display = "none";
+        document.getElementById("Button1").style.display = "none";
+    }
+
+    if(banks.length > 1)
+    {
+        document.getElementById("Showbank2").innerHTML =
+        banks[1].bankName;
+
+        document.getElementById("Showbalance2").innerHTML =
+        "$" + Number(banks[1].balance).toLocaleString();
+
+        document.getElementById("Bank2").style.display = "none";
+        document.getElementById("Balance2").style.display = "none";
+        document.getElementById("Button2").style.display = "none";
+    }
+
+    if(banks.length > 2)
+    {
+        document.getElementById("Showbank3").innerHTML =
+        banks[2].bankName;
+
+        document.getElementById("Showbalance3").innerHTML =
+        "$" + Number(banks[2].balance).toLocaleString();
+
+        document.getElementById("Bank3").style.display = "none";
+        document.getElementById("Balance3").style.display = "none";
+        document.getElementById("Button3").style.display = "none";
+    }
+
+    calculateTotal();
+}
+
+        function goBack() { window.location.href = "home.html"; }
+        function goHome() { window.location.href = "home.html"; }
+        function goNext() { window.location.href = "Investment.html"; }
+        function goNetWorth() { window.location.href = "Networth.html"; }
+    </script>
+</body>
+</html>

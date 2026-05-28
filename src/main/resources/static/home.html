@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+            transition: 1s;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 60px; /* Gives space so the toggle button doesn't overlap text */
+        }
+        h1 {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            white-space: nowrap;
+            position: relative;
+            animation: moveText 2s ease-out forwards;
+        }
+        .move {
+            width: 100%;
+            overflow: hidden;
+        }
+        @keyframes moveText {
+            from {
+                left: 100%;
+                opacity: 0;
+            }
+            to {
+                left: 0;
+                opacity: 1;
+            }
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .card {
+            width: 220px;
+            padding: 20px;
+            background: #111;
+            color: white;
+            transition: 0.4s;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        /* Targets cards when light mode class is active on body */
+        body.light .card {
+            background: rgb(24,23,23);
+            color: #fff;
+        }
+        /* Inverts body background and core text colors for dark mode */
+        body.light {
+            background: #000;
+            color: #fff;
+        }
+        .quote {
+            margin-top: 80px;
+            text-align: center;
+            font-size: 18px;
+            color: #000;
+            letter-spacing: 1px;
+        }
+        body.light .quote {
+            color: #fff;
+        }
+        
+        /* Updated: Matches the perfect circle styling of the Bank Balance page */
+        .toggle-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #111;
+            color: #fff;
+            border: 1px solid #fff;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+            
+            
+            /* Sizing constraints for circle symmetry */
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            
+            /* Inner item centering alignments */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; 
+        }
+        
+        /* Changes toggle button appearance in light mode */
+        body.light .toggle-btn {
+            background: #fff;
+            color: #000;
+            border: 1px solid #000;
+        }
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="toggle-btn" onclick="changeMode()">🌙</button>
+    
+    <div class="move">
+        <h1>Welcome to NetWorth Tracker</h1>
+    </div>
+
+    <div class="container">
+        <a href="Bank_balance.html" class="card-link">
+            <div class="card">
+                <h2>Bank Balance</h2>
+                <p>$x,xx,xxx</p>
+            </div>
+        </a>
+        <a href="Investment.html" class="card-link">
+            <div class="card">
+                <h2>Investments</h2>
+                <p>$x,xx,xxx</p>
+            </div>
+        </a>
+        <a href="Liability.html" class="card-link">
+            <div class="card">
+                <h2>Liabilities</h2>
+                <p>$x,xx,xxx</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="container">
+        <a href="Salary.html" class="card-link">
+            <div class="card">
+                <h2>Salary</h2>
+                <p>$xx,xxx</p>
+            </div>
+        </a>
+        <a href="Goals.html" class="card-link">
+            <div class="card">
+                <h2>Goals</h2>
+                <p>Financial freedom</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="container">
+        <a href="Networth.html" class="card-link">
+            <div class="card">
+                <h2>NetWorth</h2>
+                <p>$x,xx,xxx</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="quote">
+        Invest consistently for long-term growth
+    </div>
+
+    <script>
+
+    function changeMode() {
+
+        document.body.classList.toggle("light");
+
+        if(document.body.classList.contains("light")){
+            localStorage.setItem("themeMode", "light");
+        }
+        else{
+            localStorage.setItem("themeMode", "dark");
+        }
+    }
+        window.onload = function(){
+
+        let savedTheme = localStorage.getItem("themeMode");
+
+        if(savedTheme === "light"){
+            document.body.classList.add("light");
+        }
+    }
+</script>
+</body>
+</html>

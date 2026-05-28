@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment</title>
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+            
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        body.light {
+            background: #000;
+            color: #fff;
+        }
+        
+        .header-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            height: 45px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-bar button {
+            padding: 10px 18px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+            font-size: 15px;
+            
+        }
+
+        /* Default state (White background mode) -> Button is Black */
+        .toggle-btn {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            background: #111;       
+            color: #fff;            
+            border: 1px solid #111;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+            
+            outline: none;          
+            
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        body.light .nav-bar button {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        /* Active inverted state (Black background mode) -> Button switches to White */
+        body.light .toggle-btn {
+            background: #fff;       
+            color: #000;            
+            border: 1px solid #fff;
+        }
+
+        input {
+            width: 160px;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #000;
+        }
+        
+        body.light input {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 230px;
+            min-height: 260px;
+            padding: 20px;
+            background: #111;
+            color: white;
+            transition: 0.3s;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+        }
+
+        body.light .card {
+            background: rgb(24, 23, 23);
+            color: #fff;
+        }
+
+        .card button {
+            padding: 6px 12px;
+            margin-top: 15px; 
+            cursor: pointer;
+            border-radius: 4px;
+            border: none;
+            background: #4a90e2;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        #Showbank1, #Showbank2, #Showbank3 {
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        #Showbalance1, #Showbalance2, #Showbalance3 {
+            line-height: 1.5;
+        }
+
+        .feature-section {
+            width: 100%;
+            margin-top: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .feature-card {
+            width: 85%;
+            min-height: 300px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #111, #222);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            transition: 0.5s;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .feature-card:hover {
+            transform: scale(1.02);
+        }
+
+        .feature-text {
+            max-width: 700px;
+        }
+
+        .feature-text h1 {
+            font-size: 50px;
+            margin-bottom: 25px;
+        }
+
+        .feature-text p {
+            font-size: 24px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-controls">
+        <button class="toggle-btn" onclick="changeMode()">🌙</button>
+        
+        <div class="nav-bar">
+            <button onclick="goBack()">⬅ Back</button>
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="goNetWorth()">💰 Net Worth</button>
+            <button onclick="goNext()">Next ➡</button>
+        </div>
+    </div>
+
+    <h1>Investments</h1>
+    <div class="container">
+        <div class="card">
+            <h2>Total Investment</h2>
+            <p id="Total">$x,xx,xxx</p>
+            <button onclick="resetData()" id="Reset" style="background-color: #d9534f; margin-top: 5px;">Reset</button>
+        </div>
+    </div>
+
+    <h1>Investment Types</h1>
+    <div class="container">
+        <div class="card">
+            <h2>📈 Stocks</h2>
+            <input type="number" id="stock1" placeholder="Invested Amount" required>
+            <input type="number" id="Balance1" placeholder="Current Value" required>
+            <button onclick="saveData(1)" id="Button1">Save</button>
+            <h3 id="Showbank1"></h3>
+            <p id="Showbalance1"></p>
+        </div>
+        
+        <div class="card">
+            <h2>🪙 Commodities</h2>
+            <input type="number" id="stock2" placeholder="Invested Amount" required>
+            <input type="number" id="Balance2" placeholder="Current Value" required>
+            <button onclick="saveData(2)" id="Button2">Save</button>
+            <h3 id="Showbank2"></h3>
+            <p id="Showbalance2"></p>
+        </div>
+            
+        <div class="card">
+            <h2>💼 Mutual Funds</h2>
+            <input type="number" id="stock3" placeholder="Invested Amount" required>
+            <input type="number" id="Balance3" placeholder="Current Value" required>
+            <button onclick="saveData(3)" id="Button3">Save</button>
+            <h3 id="Showbank3"></h3>
+            <p id="Showbalance3"></p>
+        </div>
+    </div>
+            
+    <div class="feature-section">
+        <div class="feature-card">
+            <div class="feature-text">
+                <h1>📈 Compound Growth</h1>
+                <p>
+                    Wealth grows when consistency meets patience.
+                    Small investments today create financial freedom tomorrow.
+                </p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-text">
+                <h1>🧠 Investor Mindset</h1>
+                <p>
+                    Smart investors focus on long-term growth,
+                    not short-term emotions.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Updated: Saves theme state to localStorage when clicked
+        function changeMode(){
+            document.body.classList.toggle("light");
+            if (document.body.classList.contains("light")) {
+                localStorage.setItem("themeMode", "light");
+            } else {
+                localStorage.setItem("themeMode", "dark");
+            }
+        }
+
+		window.onload = async function(){
+
+		    let savedTheme =
+		    localStorage.getItem("themeMode");
+
+		    if(savedTheme === "light"){
+
+		        document.body.classList.add("light");
+		    }
+
+		    const response =
+		    await fetch("http://localhost:8080/investment/all");
+
+		    const investments =
+		    await response.json();
+
+		    for(let i = 0; i < investments.length; i++){
+
+		        let data = investments[i];
+
+		        let profit =
+		        data.currentValue - data.investedAmount;
+
+		        let number = i + 1;
+
+		        document.getElementById("Showbank" + number)
+		        .innerHTML =
+
+		        "Invested: $" +
+
+		        Number(data.investedAmount)
+		        .toLocaleString();
+
+		        document.getElementById("Showbalance" + number)
+		        .innerHTML =
+
+		        "Current: $" +
+
+		        Number(data.currentValue)
+		        .toLocaleString()
+
+		        + "<br>Profit/Loss: $" +
+
+		        Number(profit)
+		        .toLocaleString();
+
+		        document.getElementById("stock" + number)
+		        .style.display = "none";
+
+		        document.getElementById("Balance" + number)
+		        .style.display = "none";
+
+		        document.getElementById("Button" + number)
+		        .style.display = "none";
+		    }
+
+		    calculateTotal();
+		}
+
+        function save(){
+            calculateTotal();
+            document.getElementById("Button").style.display = "none";
+        }
+
+		function calculateTotal(){
+
+		    let total = 0;
+
+		    for(let i = 1; i <= 3; i++){
+
+		        let text =
+		        document.getElementById("Showbalance" + i)
+		        .innerHTML;
+
+		        if(text.includes("Current:")){
+
+		            let value =
+		            text.split("<br>")[0]
+		            .replace("Current: $","")
+		            .replace(/,/g,"");
+
+		            total += Number(value);
+		        }
+		    }
+
+		    document.getElementById("Total").innerHTML =
+		    "$" + total.toLocaleString();
+		}
+
+        // Updated: Clears input values but preserves theme choice
+		async function resetData(){
+
+		    await fetch(
+		    "http://localhost:8080/investment/deleteAll",
+
+		    {
+		        method: "DELETE"
+		    });
+
+		    location.reload();
+		}
+		async function saveData(number){
+
+		    let invested =
+		    Number(document.getElementById("stock" + number).value);
+
+		    let current =
+		    Number(document.getElementById("Balance" + number).value);
+
+		    if(invested <= 0 || current <= 0){
+
+		        alert("Please fill all fields");
+
+		        return;
+		    }
+
+		    let type = "";
+
+		    if(number === 1){
+		        type = "Stocks";
+		    }
+
+		    else if(number === 2){
+		        type = "Commodities";
+		    }
+
+		    else{
+		        type = "Mutual Funds";
+		    }
+
+		    const investmentData = {
+
+		        investmentType: type,
+
+		        investedAmount: invested,
+
+		        currentValue: current
+		    };
+
+		    const response =
+		    await fetch("http://localhost:8080/investment/save", {
+
+		        method: "POST",
+
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+
+		        body: JSON.stringify(investmentData)
+		    });
+
+		    const data = await response.json();
+
+		    let profit =
+		    data.currentValue - data.investedAmount;
+
+		    document.getElementById("Showbank" + number).innerHTML =
+		    "Invested: $" +
+		    Number(data.investedAmount).toLocaleString();
+
+		    document.getElementById("Showbalance" + number).innerHTML =
+		    "Current: $" +
+		    Number(data.currentValue).toLocaleString()
+
+		    + "<br>Profit/Loss: $" +
+
+		    Number(profit).toLocaleString();
+
+		    document.getElementById("stock" + number)
+		    .style.display = "none";
+
+		    document.getElementById("Balance" + number)
+		    .style.display = "none";
+
+		    document.getElementById("Button" + number)
+		    .style.display = "none";
+
+		    calculateTotal();
+		}
+
+        function goBack() { window.location.href = "Bank_balance.html"; }
+        function goNext() { window.location.href = "Liability.html"; }
+        function goHome() { window.location.href = "home.html"; }
+        function goNetWorth() { window.location.href = "Networth.html"; }
+    </script>
+</body>
+</html>

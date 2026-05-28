@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary</title>
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+            
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        body.light {
+            background: #000;
+            color: #fff;
+        }
+        
+        .header-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            height: 45px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-bar button {
+            padding: 10px 18px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+            font-size: 15px;
+            
+        }
+
+        /* Default starting state (White background mode) -> Button is Black */
+        .toggle-btn {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            background: #111;       
+            color: #fff;            
+            border: 1px solid #111;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+            
+            outline: none;          
+            
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        body.light .nav-bar button {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        /* Active inverted state (Black background mode) -> Button switches to White */
+        body.light .toggle-btn {
+            background: #fff;       
+            color: #000;            
+            border: 1px solid #fff;
+        }
+
+        input {
+            width: 160px;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #000;
+        }
+        
+        body.light input {
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 230px;
+            min-height: 220px;
+            padding: 20px;
+            background: #111;
+            color: white;
+            transition: 0.3s;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light .card {
+            background: rgb(24, 23, 23);
+            color: #fff;
+        }
+
+        .card button {
+            padding: 6px 12px;
+            margin-top: 15px; 
+            cursor: pointer;
+            border-radius: 4px;
+            border: none;
+            background: #4a90e2;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-controls">
+        <button class="toggle-btn" onclick="changeMode()">🌙</button>
+        
+        <div class="nav-bar">
+            <button onclick="goBack()">⬅ Back</button>
+            <button onclick="goHome()">🏠 Home</button>
+            <button onclick="goNetWorth()">💰 Net Worth</button>
+            <button onclick="goNext()">Next ➡</button>
+        </div>
+    </div>
+
+    <h1>Salary</h1>
+    <div class="container">
+        <div class="card">
+            <h2>Salary</h2>
+            <p id="Total">$x,xx,xxx</p>
+            <input type="number" id="salaryInput" placeholder="Enter your salary" required>
+            <button onclick="Save()" id="button">Save</button>
+            <button onclick="Reset()" id="reset" style="background-color: #d9534f; margin-top: 5px;">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        function changeMode(){
+            document.body.classList.toggle("light");
+            if (document.body.classList.contains("light")) {
+                localStorage.setItem("themeMode", "light");
+            } else {
+                localStorage.setItem("themeMode", "dark");
+            }
+        }
+
+		async function Save(){
+
+		    let salary =
+		    document.getElementById("salaryInput").value;
+
+		    if(salary === ""){
+
+		        alert("Please enter your salary");
+
+		        return;
+		    }
+
+		    if(salary < 0){
+
+		        alert("Salary cannot be negative");
+
+		        return;
+		    }
+
+		    const salaryData = {
+
+		        amount: Number(salary)
+		    };
+
+		    const response =
+		    await fetch("http://localhost:8080/salary/save", {
+
+		        method: "POST",
+
+		        headers: {
+		            "Content-Type": "application/json"
+		        },
+
+		        body: JSON.stringify(salaryData)
+		    });
+
+		    const data = await response.json();
+
+		    document.getElementById("Total").innerHTML =
+
+		    "$" + Number(data.amount).toLocaleString();
+
+		    document.getElementById("salaryInput")
+		    .style.display = "none";
+
+		    document.getElementById("button")
+		    .style.display = "none";
+
+		
+		}
+
+		async function Reset(){
+
+		    await fetch(
+		    "http://localhost:8080/salary/deleteAll",
+
+		    {
+		        method: "DELETE"
+		    });
+
+		    location.reload();
+		}
+
+		window.onload = async function(){
+
+		    let savedTheme =
+		    localStorage.getItem("themeMode");
+
+		    if(savedTheme === "light"){
+
+		        document.body.classList.add("light");
+		    }
+
+		    const response =
+		    await fetch("http://localhost:8080/salary/all");
+
+		    const salaries =
+		    await response.json();
+
+		    if(salaries.length > 0){
+
+		        let latestSalary =
+		        salaries[salaries.length - 1];
+
+		        document.getElementById("Total").innerHTML =
+
+		        "$" +
+		        Number(latestSalary.amount)
+		        .toLocaleString();
+
+		        document.getElementById("salaryInput")
+		        .style.display = "none";
+
+		        document.getElementById("button")
+		        .style.display = "none";
+		    }
+		}
+
+        function goBack() { window.location.href = "Liability.html"; }
+        function goNext() { window.location.href = "Goals.html"; }
+        function goHome() { window.location.href = "home.html"; }
+        function goNetWorth() { window.location.href = "Networth.html"; }
+    </script>
+</body>
+</html>
