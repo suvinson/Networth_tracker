@@ -278,7 +278,7 @@
 		    }
 
 		    const liabilityData = {
-
+                username: localStorage.getItem("loggedInUser"),
 		        liabilityType: "Expense",
 
 		        expenseName: name,
@@ -331,8 +331,13 @@
 		        document.body.classList.add("light");
 		    }
 
-		    const response =
-		    await fetch("http://localhost:8080/liability/all");
+		    const username =
+localStorage.getItem("loggedInUser");
+
+const response =
+await fetch(
+"http://localhost:8080/liability/all/" + username
+);
 
 		    const liabilities =
 		    await response.json();
@@ -386,15 +391,18 @@
 
 		async function Reset(){
 
-		    await fetch(
-		    "http://localhost:8080/liability/deleteAll",
+    const username =
+    localStorage.getItem("loggedInUser");
 
-		    {
-		        method: "DELETE"
-		    });
+    await fetch(
+    "http://localhost:8080/liability/delete/" + username,
 
-		    location.reload();
-		}
+    {
+        method: "DELETE"
+    });
+
+    location.reload();
+}
 
 		async function SaveNumber(num){
 
@@ -430,7 +438,7 @@
 		    }
 
 		    const liabilityData = {
-
+                username: localStorage.getItem("loggedInUser"),
 		        liabilityType: type,
 
 		        expenseName: type,

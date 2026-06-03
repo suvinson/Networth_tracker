@@ -219,57 +219,68 @@ window.onload = async function(){
 
 async function calculateNetWorth(){
 
-    /* ---------------- BANK ---------------- */
+    const username =
+    localStorage.getItem("loggedInUser");
+
+    /* ---------- BANK ---------- */
 
     const bankResponse =
-    await fetch("http://localhost:8080/bank/all");
+    await fetch(
+    "http://localhost:8080/bank/all/" + username
+    );
 
     const banks =
     await bankResponse.json();
 
     let totalBank = 0;
 
-    for(let i = 0; i < banks.length; i++){
+    banks.forEach(bank => {
 
-        totalBank += Number(banks[i].balance);
-    }
+        totalBank += Number(bank.balance);
+    });
 
-    /* ---------------- INVESTMENT ---------------- */
+    /* ---------- INVESTMENT ---------- */
 
     const investmentResponse =
-    await fetch("http://localhost:8080/investment/all");
+    await fetch(
+    "http://localhost:8080/investment/all/" + username
+    );
 
     const investments =
     await investmentResponse.json();
 
     let totalInvestment = 0;
 
-    for(let i = 0; i < investments.length; i++){
+    investments.forEach(investment => {
 
         totalInvestment +=
-        Number(investments[i].currentValue);
-    }
+        Number(investment.currentValue);
+    });
 
-    /* ---------------- LIABILITY ---------------- */
+    /* ---------- LIABILITY ---------- */
 
     const liabilityResponse =
-    await fetch("http://localhost:8080/liability/all");
+    await fetch(
+    "http://localhost:8080/liability/all/" + username
+    );
 
     const liabilities =
     await liabilityResponse.json();
 
     let totalLiability = 0;
 
-    for(let i = 0; i < liabilities.length; i++){
+    liabilities.forEach(liability => {
 
         totalLiability +=
-        Number(liabilities[i].amount);
-    }
+        Number(liability.amount);
+    });
 
-    /* ---------------- SALARY ---------------- */
+    /* ---------- SALARY ---------- */
 
     const salaryResponse =
-    await fetch("http://localhost:8080/salary/all");
+    await fetch(
+    "http://localhost:8080/salary/all/" + username
+    );
 
     const salaries =
     await salaryResponse.json();
@@ -278,18 +289,15 @@ async function calculateNetWorth(){
 
     if(salaries.length > 0){
 
-        let latestSalary =
-        salaries[salaries.length - 1];
-
         totalSalary =
-        Number(latestSalary.amount);
+        Number(
+            salaries[salaries.length - 1].amount
+        );
     }
 
-    /* ---------------- NET WORTH ---------------- */
+    /* ---------- NET WORTH ---------- */
 
     let netWorth =
-
-    totalSalary +
 
     totalBank +
 
@@ -320,44 +328,31 @@ async function calculateNetWorth(){
 
 async function resetData(){
 
-    await fetch(
-    "http://localhost:8080/bank/deleteAll",
-
-    {
-        method: "DELETE"
-    });
+    const username =
+    localStorage.getItem("loggedInUser");
 
     await fetch(
-    "http://localhost:8080/investment/deleteAll",
-
-    {
-        method: "DELETE"
-    });
+    "http://localhost:8080/bank/delete/" + username,
+    { method: "DELETE" });
 
     await fetch(
-    "http://localhost:8080/liability/deleteAll",
-
-    {
-        method: "DELETE"
-    });
+    "http://localhost:8080/investment/delete/" + username,
+    { method: "DELETE" });
 
     await fetch(
-    "http://localhost:8080/salary/deleteAll",
-
-    {
-        method: "DELETE"
-    });
+    "http://localhost:8080/liability/delete/" + username,
+    { method: "DELETE" });
 
     await fetch(
-    "http://localhost:8080/goals/deleteAll",
+    "http://localhost:8080/salary/delete/" + username,
+    { method: "DELETE" });
 
-    {
-        method: "DELETE"
-    });
+    await fetch(
+    "http://localhost:8080/goals/delete/" + username,
+    { method: "DELETE" });
 
     location.reload();
 }
-
 function goBack(){
 
     window.location.href = "Goals.html";

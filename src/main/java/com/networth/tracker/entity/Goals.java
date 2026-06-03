@@ -9,15 +9,25 @@ public class Goals {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long id;
-
+    private String username;
     private String goalName;
 
     private double amount;
 
     public Goals() {
 
+    }   
+    public String getUsername() {
+
+        return username;
+
     }
 
+    public void setUsername(String username) {
+
+        this.username = username;
+
+    }
     public Long getId() {
         return id;
     }

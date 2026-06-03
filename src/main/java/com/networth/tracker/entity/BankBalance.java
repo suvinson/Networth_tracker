@@ -8,17 +8,26 @@ public class BankBalance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    private String username;
     private String bankName;
-
     private double balance;
-
     public BankBalance() {
     }
 
     public BankBalance(String bankName, double balance) {
         this.bankName = bankName;
         this.balance = balance;
+    }
+    public String getUsername() {
+
+        return username;
+
+    }
+
+    public void setUsername(String username) {
+
+        this.username = username;
+
     }
 
     public Long getId() {

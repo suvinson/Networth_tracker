@@ -202,8 +202,11 @@
 
 		    const salaryData = {
 
-		        amount: Number(salary)
-		    };
+    username: localStorage.getItem("loggedInUser"),
+
+    amount: Number(salary)
+
+};
 
 		    const response =
 		    await fetch("http://localhost:8080/salary/save", {
@@ -234,15 +237,18 @@
 
 		async function Reset(){
 
-		    await fetch(
-		    "http://localhost:8080/salary/deleteAll",
+    const username =
+    localStorage.getItem("loggedInUser");
 
-		    {
-		        method: "DELETE"
-		    });
+    await fetch(
+    "http://localhost:8080/salary/delete/" + username,
 
-		    location.reload();
-		}
+    {
+        method: "DELETE"
+    });
+
+    location.reload();
+}
 
 		window.onload = async function(){
 
@@ -254,8 +260,13 @@
 		        document.body.classList.add("light");
 		    }
 
-		    const response =
-		    await fetch("http://localhost:8080/salary/all");
+		    const username =
+localStorage.getItem("loggedInUser");
+
+const response =
+await fetch(
+"http://localhost:8080/salary/all/" + username
+);
 
 		    const salaries =
 		    await response.json();

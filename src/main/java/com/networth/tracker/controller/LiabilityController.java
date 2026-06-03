@@ -11,7 +11,6 @@ import com.networth.tracker.repository.LiabilityRepository;
 @RestController
 @RequestMapping("/liability")
 @CrossOrigin("*")
-
 public class LiabilityController {
 
     @Autowired
@@ -24,17 +23,19 @@ public class LiabilityController {
         return repository.save(liability);
     }
 
-    @GetMapping("/all")
-    public List<Liability> getAllLiabilities(){
+    @GetMapping("/all/{username}")
+    public List<Liability> getAllLiabilities(
+            @PathVariable String username){
 
-        return repository.findAll();
+        return repository.findByUsername(username);
     }
 
-    @DeleteMapping("/deleteAll")
-    public String deleteAllLiabilities(){
+    @DeleteMapping("/delete/{username}")
+    public String deleteLiabilities(
+            @PathVariable String username){
 
-        repository.deleteAll();
+        repository.deleteByUsername(username);
 
-        return "All Liabilities Deleted";
+        return "Deleted";
     }
 }

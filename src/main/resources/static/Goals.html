@@ -278,10 +278,12 @@ async function SaveNumber(num){
 
     const goalData = {
 
-        goalName: goal,
+    username: localStorage.getItem("loggedInUser"),
 
-        amount: Number(amount)
-    };
+    goalName: goal,
+
+    amount: Number(amount)
+};
 
     const response =
     await fetch("http://localhost:8080/goals/save", {
@@ -342,8 +344,11 @@ async function SaveNumber(num){
 
 async function Reset(){
 
+    const username =
+    localStorage.getItem("loggedInUser");
+
     await fetch(
-    "http://localhost:8080/goals/deleteAll",
+    "http://localhost:8080/goals/delete/" + username,
 
     {
         method: "DELETE"
@@ -359,8 +364,13 @@ function resetNumber(num){
 
 async function calculateTotal(){
 
-    const response =
-    await fetch("http://localhost:8080/goals/all");
+    const username =
+localStorage.getItem("loggedInUser");
+
+const response =
+await fetch(
+"http://localhost:8080/goals/all/" + username
+);
 
     const goals =
     await response.json();
@@ -387,8 +397,13 @@ window.onload = async function(){
         document.body.classList.add("light");
     }
 
-    const response =
-    await fetch("http://localhost:8080/goals/all");
+    const username =
+localStorage.getItem("loggedInUser");
+
+const response =
+await fetch(
+"http://localhost:8080/goals/all/" + username
+);
 
     const goals =
     await response.json();

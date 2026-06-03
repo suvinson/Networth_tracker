@@ -7,15 +7,11 @@
 
     <h1>User Registration</h1>
 
-    <input type="text" id="username" placeholder="Username">
-    <br><br>
-
+    <input type="text" id="username" placeholder="Username"><br><br>
     <input type="email" id="email" placeholder="Email">
     <br><br>
-
     <input type="password" id="password" placeholder="Password">
     <br><br>
-
     <button onclick="registerUser()">Register</button>
 
     <script>
@@ -42,11 +38,15 @@
                 body: JSON.stringify(userData)
             });
 
-            const data = await response.json();
+           const data = await response.json();
 
             console.log(data);
 
+            localStorage.setItem("loggedInUser", data.username);
+
             alert("User Registered Successfully");
+
+            window.location.href = "home.html";
         }
 
     </script>

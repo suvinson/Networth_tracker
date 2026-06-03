@@ -10,34 +10,32 @@ import com.networth.tracker.repository.SalaryRepository;
 
 @RestController
 @RequestMapping("/salary")
-
 @CrossOrigin("*")
-
 public class SalaryController {
 
     @Autowired
-
     private SalaryRepository repository;
 
     @PostMapping("/save")
-
     public Salary saveSalary(
-    @RequestBody Salary salary){
+            @RequestBody Salary salary){
 
         return repository.save(salary);
     }
 
-    @GetMapping("/all")
+    @GetMapping("/all/{username}")
+    public List<Salary> getUserSalary(
+            @PathVariable String username){
 
-    public List<Salary> getAllSalary(){
-
-        return repository.findAll();
+        return repository.findByUsername(username);
     }
 
-    @DeleteMapping("/deleteAll")
+    @DeleteMapping("/delete/{username}")
+    public String deleteSalary(
+            @PathVariable String username){
 
-    public void deleteAllSalary(){
+        repository.deleteByUsername(username);
 
-        repository.deleteAll();
+        return "Deleted";
     }
 }

@@ -24,17 +24,23 @@ public class InvestmentController {
         return repository.save(investment);
     }
 
-    @GetMapping("/all")
-    public List<Investment> getAllInvestments() {
+   @GetMapping("/all/{username}")
+public List<Investment> getAllInvestments(
+        @PathVariable String username) {
 
-        return repository.findAll();
-    }
+    return repository.findByUsername(username);
+}
 
-    @DeleteMapping("/deleteAll")
-    public String deleteAllInvestments() {
+@DeleteMapping("/delete/{username}")
+public String deleteInvestments(
+        @PathVariable String username) {
 
-        repository.deleteAll();
+    System.out.println("Deleting user: " + username);
 
-        return "All Investments Deleted";
-    }
+    repository.deleteByUsername(username);
+
+    System.out.println("Deleted successfully");
+
+    return "Deleted";
+}
 }

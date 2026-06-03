@@ -18,17 +18,23 @@ public class BankBalanceController {
 
     @PostMapping("/save")
     public BankBalance saveBalance(@RequestBody BankBalance bankBalance) {
+
         return repository.save(bankBalance);
     }
 
-    @GetMapping("/all")
-    public List<BankBalance> getAllBalances() {
-        return repository.findAll();
+    @GetMapping("/all/{username}")
+    public List<BankBalance> getUserBanks(
+            @PathVariable String username) {
+
+        return repository.findByUsername(username);
     }
-    @DeleteMapping("/deleteAll")
-    public String deleteAllBanks()
-    {
-        repository.deleteAll();
-        return "All Banks Deleted";
-    }
+
+    @DeleteMapping("/delete/{username}")
+public String deleteBanks(
+        @PathVariable String username) {
+
+    repository.deleteByUsername(username);
+
+    return "Banks Deleted";
+}
 }

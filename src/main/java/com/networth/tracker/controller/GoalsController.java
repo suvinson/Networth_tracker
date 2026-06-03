@@ -10,34 +10,32 @@ import com.networth.tracker.repository.GoalsRepository;
 
 @RestController
 @RequestMapping("/goals")
-
 @CrossOrigin("*")
-
 public class GoalsController {
 
     @Autowired
-
     private GoalsRepository repository;
 
     @PostMapping("/save")
-
     public Goals saveGoal(
-    @RequestBody Goals goals){
+            @RequestBody Goals goals){
 
         return repository.save(goals);
     }
 
-    @GetMapping("/all")
+    @GetMapping("/all/{username}")
+    public List<Goals> getUserGoals(
+            @PathVariable String username){
 
-    public List<Goals> getAllGoals(){
-
-        return repository.findAll();
+        return repository.findByUsername(username);
     }
 
-    @DeleteMapping("/deleteAll")
+    @DeleteMapping("/delete/{username}")
+    public String deleteGoals(
+            @PathVariable String username){
 
-    public void deleteAllGoals(){
+        repository.deleteByUsername(username);
 
-        repository.deleteAll();
+        return "Goals Deleted";
     }
 }

@@ -21,19 +21,22 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public String loginUser(@RequestBody User user) {
+public User loginUser(@RequestBody User user)
+{
+    User existingUser =
+            userRepository.findByEmail(user.getEmail());
 
-        User existingUser =
-                userRepository.findByEmail(user.getEmail());
-
-        if(existingUser == null) {
-            return "User not found";
-        }
-
-        if(existingUser.getPassword().equals(user.getPassword())) 
-        {
-            return "Login Success";
-        }
-        return "Invalid Password";
+    if(existingUser == null)
+    {
+        return null;
     }
+
+    if(existingUser.getPassword()
+            .equals(user.getPassword()))
+    {
+        return existingUser;
+    }
+
+    return null;
+}
 }

@@ -213,6 +213,7 @@
 		    }
 
 		    const bankData = {
+                username: localStorage.getItem("loggedInUser"),
 		        bankName: bank,
 		        balance: balance
 		    };
@@ -261,6 +262,7 @@
 		    }
 
 		    const bankData = {
+                username: localStorage.getItem("loggedInUser"),
 		        bankName: bank2,
 		        balance: balance2
 		    };
@@ -309,6 +311,7 @@
 		    }
 
 		    const bankData = {
+                username: localStorage.getItem("loggedInUser"),
 		        bankName: bank3,
 		        balance: balance3
 		    };
@@ -378,13 +381,18 @@
 
 		async function resetData() {
 
-		    await fetch("http://localhost:8080/bank/deleteAll", {
+    const username =
+    localStorage.getItem("loggedInUser");
 
-		        method: "DELETE"
-		    });
+    await fetch(
+        "http://localhost:8080/bank/delete/" + username,
+        {
+            method: "DELETE"
+        }
+    );
 
-		    location.reload();
-		}
+    location.reload();
+}
 
         function changeMode() {
 
@@ -407,11 +415,10 @@ window.onload = async function() {
         document.body.classList.add("light");
     }
 
-    const response =
-    await fetch("http://localhost:8080/bank/all");
+    let username =localStorage.getItem("loggedInUser");
+    const response =await fetch(`http://localhost:8080/bank/all/${username}`);
 
     const banks = await response.json();
-
     if(banks.length > 0)
     {
         document.getElementById("Showbank1").innerHTML =

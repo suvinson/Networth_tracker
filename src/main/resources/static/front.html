@@ -211,41 +211,58 @@ async function registerUser(event){
 
   const data = await response.json();
 
-  alert("Signup Successful");
+localStorage.setItem("loggedInUser", data.username);
 
-  console.log(data);
+alert("Signup Successful");
+
+window.location.href = "home.html";
 }
 
 async function loginUser(event){
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const userData = {
+    const userData = {
 
-    email: document.querySelector('#login input[name="email"]').value,
+        email: document.querySelector('#login input[name="email"]').value,
 
-    password: document.querySelector('#login input[name="password"]').value
-  };
+        password: document.querySelector('#login input[name="password"]').value
+    };
 
-  const response = await fetch("http://localhost:8080/user/login",{
+    const response = await fetch("http://localhost:8080/user/login",{
 
-    method:"POST",
+        method:"POST",
 
-    headers:{
-      "Content-Type":"application/json"
-    },
+        headers:{
+            "Content-Type":"application/json"
+        },
 
-    body:JSON.stringify(userData)
-  });
+        body:JSON.stringify(userData)
+    });
 
-  const data = await response.text();
+    const data = await response.json();
 
-  alert(data);
+    console.log("LOGIN RESPONSE:", data);
 
-  if(data === "Login Success"){
+    if(data != null){
 
-    window.location.href = "home.html";
-  }
+        console.log("USERNAME:", data.username);
+
+        localStorage.setItem("loggedInUser", data.username);
+
+        console.log(
+            "STORED VALUE:",
+            localStorage.getItem("loggedInUser")
+        );
+
+        alert("Login Successful");
+
+        window.location.href = "home.html";
+    }
+    else{
+
+        alert("Invalid Email or Password");
+    }
 }
 
 </script>

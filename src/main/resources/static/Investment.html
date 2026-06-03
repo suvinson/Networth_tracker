@@ -293,8 +293,9 @@
 		        document.body.classList.add("light");
 		    }
 
-		    const response =
-		    await fetch("http://localhost:8080/investment/all");
+		    const username =localStorage.getItem("loggedInUser");
+
+            const response =await fetch("http://localhost:8080/investment/all/" + username);
 
 		    const investments =
 		    await response.json();
@@ -372,18 +373,20 @@
 		    "$" + total.toLocaleString();
 		}
 
-        // Updated: Clears input values but preserves theme choice
-		async function resetData(){
+       async function resetData(){
 
-		    await fetch(
-		    "http://localhost:8080/investment/deleteAll",
+    const username =
+    localStorage.getItem("loggedInUser");
 
-		    {
-		        method: "DELETE"
-		    });
+    await fetch(
+    "http://localhost:8080/investment/delete/" + username,
 
-		    location.reload();
-		}
+    {
+        method: "DELETE"
+    });
+
+    location.reload();
+}
 		async function saveData(number){
 
 		    let invested =
@@ -414,7 +417,7 @@
 		    }
 
 		    const investmentData = {
-
+                username: localStorage.getItem("loggedInUser"),
 		        investmentType: type,
 
 		        investedAmount: invested,
